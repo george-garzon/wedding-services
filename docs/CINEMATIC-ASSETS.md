@@ -25,7 +25,7 @@ Set `NEXT_PUBLIC_INQUIRY_ENDPOINT` to your owned HTTPS FormData endpoint and con
 
 ## CMS
 
-`lib/agency-content.ts` is the typed editorial source. `lib/sanity.ts` provides an optional server-side client via `SANITY_PROJECT_ID` and `SANITY_DATASET`. No live CMS is connected. Suggested Sanity document types: siteSettings, service (title, short, description, image, order), wedding (slug, title, category, location, hero, gallery, narrative), homeScene (label, headline, copy, poster, sequence). Add schemas and GROQ fetching when the project is provisioned; keep public dataset permissions read-only. Never expose write tokens.
+`lib/agency-content.ts` is the typed editorial source. No CMS is connected; to add Sanity later, install `@sanity/client` and read `SANITY_PROJECT_ID` / `SANITY_DATASET` on the server. Suggested Sanity document types: siteSettings, service (title, short, description, image, order), wedding (slug, title, category, location, hero, gallery, narrative), homeScene (label, headline, copy, poster, sequence). Add schemas and GROQ fetching when the project is provisioned; keep public dataset permissions read-only. Never expose write tokens.
 
 ## Validation
 
