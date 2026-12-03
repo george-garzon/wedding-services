@@ -1,0 +1,33 @@
+.intro {
+  padding: 170px 7% 40px;
+  background: var(--ivory);
+}
+
+.intro h1 em,
+.closing h2 em {
+  font-weight: 400;
+  color: var(--olive);
+}
+
+.closing {
+  padding: 120px 7% 110px;
+  text-align: center;
+  background: var(--ivory);
+}
+
+.closing h2 {
+  margin: 20px 0 10px;
+  font-size: clamp(46px, 6vw, 92px);
+  line-height: 1;
+}
+
+@media (max-width: 700px) {
+  .intro {
+    padding: 140px 6% 20px;
+  }
+
+  .closing {
+    padding: 80px 6%;
+    text-align: left;
+  }
+}

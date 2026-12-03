@@ -3,6 +3,20 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+let active: Lenis | null = null;
+
+/** Jump straight to the top, through Lenis when it is driving the scroll. */
+export function resetScroll() {
+  if (active) active.scrollTo(0, { immediate: true, force: true });
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+}
+
+/** Jump straight to an element, allowing for the header. */
+export function scrollToTarget(target: HTMLElement) {
+  if (active) active.scrollTo(target, { immediate: true, force: true });
+  else target.scrollIntoView({ behavior: "instant", block: "start" });
+}
+
 export default function SmoothScroll() {
   const reduced = useReducedMotion();
   useEffect(() => {
@@ -12,6 +26,7 @@ export default function SmoothScroll() {
       anchors: true,
       smoothWheel: true,
     });
+    active = lenis;
     lenis.on("scroll", ScrollTrigger.update);
     // Pinned scenes add space after hydration. Keep the scroll limit current
     // before resolving anchors near the end of the page.
@@ -30,14 +45,20 @@ export default function SmoothScroll() {
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
     const focus = () => {
+      const field = document.activeElement;
       if (
-        document.activeElement instanceof HTMLElement &&
-        document.activeElement.matches("input, textarea, select")
+        !(field instanceof HTMLElement) ||
+        !field.matches("input, textarea, select")
       )
-        lenis.scrollTo(document.activeElement, {
-          immediate: true,
-          offset: -110,
-        });
+        return;
+      // Leave fields that are already comfortably on screen alone: jumping to
+      // them can land back inside a pinned scene and rewind its animation.
+      const box = field.getBoundingClientRect();
+      if (box.top >= 80 && box.bottom <= window.innerHeight - 40) return;
+      lenis.scrollTo(field, {
+        immediate: true,
+        offset: -110,
+      });
     };
     document.addEventListener("focusin", focus);
     return () => {
@@ -46,6 +67,7 @@ export default function SmoothScroll() {
       document.removeEventListener("click", prepareAnchor, true);
       document.removeEventListener("focusin", focus);
       gsap.ticker.remove(tick);
+      if (active === lenis) active = null;
       lenis.destroy();
     };
   }, [reduced]);

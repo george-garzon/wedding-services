@@ -166,18 +166,152 @@
   height: 115px;
   font-size: 8px;
 }
+/* Closing panel: YOUR [ring] DAY, then the details, like a spec sheet. */
 .finale {
-  flex-direction: column;
-  gap: 40px;
-  text-align: center;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 34vw) 1fr;
+  grid-template-rows: auto 1fr auto;
+  align-items: center;
+  column-gap: 2vw;
+  padding: 150px 6vw 56px;
+  overflow: hidden;
 }
-.finale > p {
+.finaleLead {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  justify-self: center;
   font-size: 13px;
 }
-.finale h2 {
-  font-size: clamp(100px, 15vw, 240px);
+/* The heading's two words sit either side of the ring on the grid. */
+.finaleWords {
+  position: relative;
+  z-index: 2;
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  pointer-events: none;
+}
+.wordYour,
+.wordDay {
+  grid-row: 1;
+  font-family: var(--serif);
+  font-size: clamp(90px, 10.5vw, 200px);
+  line-height: 0.9;
   letter-spacing: -0.05em;
 }
+.wordYour {
+  grid-column: 1;
+  justify-self: end;
+}
+.wordDay {
+  grid-column: 3;
+  justify-self: start;
+}
+.ringStage {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  grid-row: 2;
+  width: 100%;
+  aspect-ratio: 885 / 459;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  /* Scaling makes this its own layer, so give the photo's multiply blend the
+     section colour to blend against (its white backdrop then disappears). */
+  background: #e9e3d8;
+  /* Wipe position: photo above this line, drawing below it. */
+  --wipe: 118%;
+}
+.ringDrawing,
+.ringPhoto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ringDrawing {
+  object-fit: contain;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--wipe) - 18%),
+    #000 var(--wipe)
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--wipe) - 18%),
+    #000 var(--wipe)
+  );
+}
+.ringPhoto {
+  /* Stretch the photo onto the drawing's box so the two rings line up. */
+  object-fit: fill;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 calc(var(--wipe) - 18%),
+    transparent var(--wipe)
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 calc(var(--wipe) - 18%),
+    transparent var(--wipe)
+  );
+}
+.ringSpecs {
+  grid-column: 1;
+  grid-row: 3;
+  align-self: end;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 28px;
+  max-width: 420px;
+  margin: 0;
+  padding-top: 22px;
+  border-top: 1px solid #342e2826;
+}
+.ringSpecs dt {
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  color: #8a8175;
+}
+.ringSpecs dd {
+  margin: 6px 0 0;
+  font-family: var(--serif);
+  font-size: 19px;
+  line-height: 1.1;
+}
+.ringNote {
+  grid-column: 3;
+  grid-row: 3;
+  align-self: end;
+  justify-self: end;
+  display: grid;
+  gap: 18px;
+  max-width: 340px;
+  padding-top: 22px;
+  border-top: 1px solid #342e2826;
+}
+.ringNote p {
+  font-size: 12px;
+  line-height: 1.85;
+}
+.ringNote .eyebrow:last-child {
+  font-size: 7px;
+  color: #8a8175;
+}
+.finaleLink {
+  grid-column: 2;
+  grid-row: 3;
+  align-self: end;
+  justify-self: center;
+}
+
 @media (max-width: 900px) {
   .hero {
     min-height: 780px;
@@ -308,17 +442,50 @@
     display: none;
   }
   .finale {
-    gap: 30px;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr auto auto;
+    row-gap: 12px;
+    /* Fit the phone screen exactly so the details and link stay on it. */
+    min-height: 0;
+    height: 100svh;
+    padding: 150px 7vw 28px;
   }
-  .finale h2 {
-    font-size: 18vw;
-  }
-  .finale > p {
+  .finaleLead {
+    grid-row: 1;
     font-size: 11px;
   }
-  .finale > span {
-    font-size: 7px;
-    max-width: 250px;
+  .finaleWords {
+    display: flex;
+    grid-row: 2;
+    justify-content: space-between;
+  }
+  .wordYour,
+  .wordDay {
+    font-size: 19vw;
+  }
+  .ringStage {
+    grid-column: 1;
+    grid-row: 3;
+    width: 86%;
+    justify-self: center;
+  }
+  .ringSpecs {
+    grid-column: 1;
+    grid-row: 4;
+    max-width: none;
+    gap: 10px 18px;
+    padding-top: 12px;
+  }
+  .ringSpecs dd {
+    margin-top: 3px;
+    font-size: 15px;
+  }
+  .ringNote {
+    display: none;
+  }
+  .finaleLink {
+    grid-column: 1;
+    grid-row: 5;
   }
 }
 @media (prefers-reduced-motion: reduce) {

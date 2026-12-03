@@ -1,0 +1,45 @@
+/* The curtain sits below the screen until a link is followed. */
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  background: var(--ivory);
+  color: var(--espresso);
+  transform: translateY(100%);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* While moving or covering, it also blocks clicks on the page underneath. */
+.curtain[data-phase="cover"],
+.curtain[data-phase="reveal"] {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mark {
+  display: grid;
+  justify-items: center;
+  gap: 26px;
+}
+
+.mark :global(.wordmark) {
+  font-size: clamp(64px, 8vw, 104px);
+}
+
+.mark :global(.wordmark) span {
+  font-size: 8px;
+  margin-top: 16px;
+  text-align: center;
+}
+
+.line {
+  display: block;
+  width: 120px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+  transform-origin: 0 50%;
+}

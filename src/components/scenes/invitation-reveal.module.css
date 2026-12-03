@@ -1,7 +1,8 @@
 .stage {
   position: relative;
   max-width: 1240px;
-  margin: 180px auto 0;
+  /* Just room for the skip button above the envelope. */
+  margin: 40px auto 0;
   isolation: isolate;
 }
 
@@ -37,7 +38,9 @@
 .envelope,
 .pocket {
   position: absolute;
-  top: clamp(140px, 20vw, 260px);
+  /* The pinned scene centres the envelope on screen, so the flap has room to
+     open without a large gap above it. */
+  top: clamp(56px, 6vw, 100px);
   left: 50%;
   width: min(68%, 680px);
   aspect-ratio: 840 / 600;
@@ -217,12 +220,12 @@
 
 @media (max-width: 700px) {
   .stage {
-    margin-top: 160px;
+    margin-top: 40px;
   }
 
   .envelope,
   .pocket {
-    top: 150px;
+    top: 64px;
     width: 70%;
   }
 
@@ -237,5 +240,30 @@
 
   .addressNote {
     margin-top: 12px;
+  }
+}
+
+/* Contact page: the envelope opens on load, so the whole envelope and the
+   room its flap swings up into must fit in the first screen. */
+[data-invitation-mode="load"] .stage {
+  /* Fit envelope + flap clearance under the ~360px heading block. */
+  --envelope-width: min(440px, 38vw, calc((100svh - 380px) / 1.4));
+  margin-top: 46px;
+}
+
+[data-invitation-mode="load"] .envelope,
+[data-invitation-mode="load"] .pocket {
+  width: var(--envelope-width);
+  /* The open flap is ~92% of the envelope's height (width / 1.4). */
+  top: calc(var(--envelope-width) * 0.66);
+}
+
+.stage[data-reveal="ready"] .skip:where([data-invitation-mode="load"] *) {
+  top: -38px;
+}
+
+@media (max-width: 700px) {
+  [data-invitation-mode="load"] .stage {
+    --envelope-width: 62vw;
   }
 }

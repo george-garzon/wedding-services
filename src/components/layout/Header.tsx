@@ -4,19 +4,21 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { ArrowUpRight, Menu, X } from "@/components/ui/ReferenceIcons";
 import { usePathname } from "next/navigation";
 import { navigationGroups } from "./navigation-content";
+import { applyHeaderTones, type HeaderTone } from "./header-tone";
 import styles from "./navigation.module.css";
 const links = [
   ["Home", "/"],
-  ["About", "/#about"],
+  ["Our story", "/our-story/"],
+  ["Portfolio", "/portfolio/"],
+  ["Contact", "/contact/"],
   ["Services", "/#services"],
-  ["Portfolio", "/#portfolio"],
-  ["Inquire", "/#inquiry"],
 ];
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const [tone, setTone] = useState<HeaderTone>("light");
   const header = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
@@ -65,6 +67,37 @@ export default function Header() {
       window.removeEventListener("scroll", scroll);
     };
   }, [open, path]);
+  // The header is transparent: keep its ink readable against whatever is
+  // currently behind it.
+  useEffect(() => {
+    const element = header.current;
+    if (!element) return;
+    let frame = 0;
+    let settle: ReturnType<typeof setTimeout> | undefined;
+    const sample = () => {
+      frame = 0;
+      const next = applyHeaderTones(element);
+      if (next) setTone(next);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(sample);
+      // Scrubbed scenes keep moving briefly after scrolling stops.
+      clearTimeout(settle);
+      settle = setTimeout(sample, 700);
+    };
+    schedule();
+    // Catch the first-load screen leaving and late layout after navigation.
+    const late = [300, 1200, 2500].map((ms) => setTimeout(sample, ms));
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(settle);
+      late.forEach(clearTimeout);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [path]);
   useEffect(() => {
     if (open) {
       dialog.current?.showModal();
@@ -106,15 +139,22 @@ export default function Header() {
         ref={header}
         onFocusCapture={() => setHidden(false)}
         data-scroll-hidden={hidden && !open}
-        data-cursor-tone={scrolled || path !== "/" ? "dark" : "light"}
-        className={`agency-header ${scrolled || path !== "/" ? "is-scrolled" : ""} ${hidden && !open ? "is-hidden" : ""}`}
+        data-tone={tone}
+        data-cursor-tone={tone}
+        className={`agency-header ${scrolled ? "is-scrolled" : ""} ${hidden && !open ? "is-hidden" : ""}`}
       >
         <div className={styles.brand}>
-          <Link href="/" className="wordmark" aria-label="Alyra home">
+          <Link
+            href="/"
+            className="wordmark"
+            aria-label="Alyra home"
+            data-header-zone
+          >
             alyra<span>WEDDINGS & CELEBRATIONS</span>
           </Link>
           <button
             className={styles.menuToggle}
+            data-header-zone
             ref={toggle}
             aria-label="Open menu"
             aria-expanded={open}
@@ -128,14 +168,18 @@ export default function Header() {
             <span>MENU</span>
           </button>
         </div>
-        <nav className="desktop-nav" aria-label="Main navigation">
+        <nav
+          className="desktop-nav"
+          aria-label="Main navigation"
+          data-header-zone
+        >
           {links.slice(0, 4).map(([label, href]) => (
             <Link key={label} href={href}>
               {label}
             </Link>
           ))}
         </nav>
-        <a href="/#inquiry" className="header-inquire">
+        <a href="/contact/" className="header-inquire" data-header-zone>
           Let’s make memories <ArrowUpRight size={14} />
         </a>
       </header>

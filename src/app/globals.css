@@ -148,19 +148,29 @@ select:focus-visible {
   align-items: center;
   justify-content: space-between;
   padding: 0 4.3%;
+  /* Always transparent; data-tone (set from what is behind it) picks the ink. */
+  background: transparent;
   color: #fffdf6;
   transition:
     transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1),
-    background 0.4s,
-    color 0.4s,
-    border-color 0.4s;
-  border-bottom: 1px solid #ffffff26;
+    color 0.35s ease,
+    border-color 0.35s ease;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent);
 }
-.agency-header.is-scrolled {
-  background: #f8f4ecf5;
+/* Each item takes its ink from what is directly behind it. */
+.agency-header [data-header-zone] {
+  color: #fffdf6;
+  transition: color 0.35s ease;
+}
+.agency-header [data-header-zone][data-tone="dark"] {
   color: var(--espresso);
-  border-color: #342e2820;
-  backdrop-filter: blur(12px);
+}
+.agency-header[data-tone="dark"] {
+  border-bottom-color: #342e2820;
+}
+/* The hairline only frames the very top of the page. */
+.agency-header.is-scrolled {
+  border-color: transparent;
 }
 .wordmark {
   font-family: var(--serif);
@@ -203,11 +213,8 @@ select:focus-visible {
   display: flex;
   align-items: center;
   gap: 23px;
-  border-bottom: 1px solid #ffffff65;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 40%, transparent);
   padding: 10px 0;
-}
-.is-scrolled .header-inquire {
-  border-color: #342e2860;
 }
 .menu-toggle {
   color: inherit;
@@ -278,12 +285,17 @@ select:focus-visible {
   position: relative;
   color: var(--ivory);
 }
-.estate-image {
+.hero-poster,
+.hero-film {
   position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-position: 50% 52%;
-  filter: brightness(0.78);
+  object-fit: cover;
+  filter: brightness(0.8);
+}
+.hero-film {
+  opacity: 0;
 }
 .hero-shade {
   position: absolute;
@@ -295,79 +307,6 @@ select:focus-visible {
     #171a1535 65%,
     #171a1570
   );
-}
-.door-scene {
-  position: absolute;
-  inset: 0;
-  perspective: 1600px;
-  pointer-events: none;
-}
-.estate-door {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50%;
-  background: #343a2fe8;
-  box-shadow: inset 0 0 45px #0b100d80;
-  will-change: transform;
-  backface-visibility: hidden;
-  border: 1px solid #b1ab8650;
-}
-.door-left {
-  left: 0;
-  transform-origin: left center;
-}
-.door-right {
-  right: 0;
-  transform-origin: right center;
-}
-.estate-door:before {
-  content: "";
-  position: absolute;
-  inset: 22px;
-  border: 2px solid #aaa58c55;
-  box-shadow:
-    inset 0 0 0 5px #1e251e70,
-    0 0 0 5px #1e251e50;
-}
-.door-panel {
-  position: absolute;
-  left: 13%;
-  right: 13%;
-  border: 1px solid #b8b29970;
-  box-shadow:
-    inset 0 0 0 6px #171f1a30,
-    0 0 0 4px #171f1a40;
-}
-.panel-top {
-  top: 14%;
-  height: 45%;
-  border-radius: 45% 45% 0 0;
-}
-.panel-bottom {
-  top: 64%;
-  bottom: 8%;
-}
-.door-panel:after {
-  content: "";
-  position: absolute;
-  inset: 12px;
-  border: 1px solid #b8b29935;
-  border-radius: inherit;
-}
-.door-handle {
-  position: absolute;
-  top: 57%;
-  width: 6px;
-  height: 58px;
-  background: #b4a37c;
-  box-shadow: 2px 3px 8px #0008;
-}
-.door-left .door-handle {
-  right: 8%;
-}
-.door-right .door-handle {
-  left: 8%;
 }
 .hero-copy {
   position: absolute;
@@ -881,7 +820,7 @@ select:focus-visible {
   opacity: 0;
 }
 .invitation-section {
-  padding-top: 120px;
+  padding-top: 32px;
   padding-bottom: 130px;
   background: #eee8dd;
   overflow: hidden;
@@ -889,9 +828,19 @@ select:focus-visible {
 .invitation-heading {
   text-align: center;
 }
+.invitation-heading h1,
 .invitation-heading h2 {
   font-size: clamp(50px, 6vw, 90px);
   margin: 25px 0;
+}
+.contact-page .invitation-section {
+  min-height: 100svh;
+  padding-top: 118px;
+}
+.contact-page .invitation-heading h1 {
+  font-size: clamp(40px, 4.2vw, 64px);
+  line-height: 1;
+  margin: 14px 0;
 }
 .invitation-heading > p:last-child {
   font-size: 11px;
@@ -1269,24 +1218,6 @@ textarea {
     font-size: 10px;
     margin: 22px 0 15px;
   }
-  .estate-door {
-    width: 50%;
-    background: #343a2fe8;
-  }
-  .estate-door:before {
-    inset: 10px;
-  }
-  .door-panel {
-    left: 19%;
-    right: 19%;
-  }
-  .door-panel:after {
-    inset: 5px;
-  }
-  .door-handle {
-    height: 42px;
-    width: 4px;
-  }
   .hero-side-note {
     display: none;
   }
@@ -1463,8 +1394,15 @@ textarea {
   .celebration-copy > p:last-of-type {
     font-size: 10px;
   }
+  .invitation-heading h1,
   .invitation-heading h2 {
     font-size: 49px;
+  }
+  .invitation-section {
+    padding-top: 24px;
+  }
+  .contact-page .invitation-section {
+    padding-top: 120px;
   }
   .invitation-heading > p:last-child {
     font-size: 10px;
@@ -1559,9 +1497,6 @@ textarea {
     transition: none !important;
     scroll-behavior: auto !important;
   }
-  .estate-door {
-    display: none;
-  }
   .hero-copy {
     opacity: 1 !important;
     transform: none !important;
@@ -1625,4 +1560,9 @@ textarea {
   .agency-header {
     transition: none;
   }
+}
+
+/* Word-by-word blur reveal used by <BlurText> headings. */
+.blur-word {
+  display: inline-block;
 }

@@ -4,6 +4,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import CustomCursor from "@/components/layout/CustomCursor";
 import SmoothScroll from "@/components/layout/SmoothScroll";
+import PageTransition from "@/components/layout/PageTransition";
 import "./agency-fonts.css";
 import "./globals.css";
 export const metadata: Metadata = {
@@ -37,6 +38,7 @@ export default function RootLayout({
         {children}
         <Footer />
         <SmoothScroll />
+        <PageTransition />
         <CustomCursor />
       </body>
     </html>

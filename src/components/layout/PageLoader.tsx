@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { LOADER_DONE_EVENT } from "@/components/animations/BlurText";
 import styles from "./page-loader.module.css";
 
 /** Verholy-inspired first-load composition; readiness tracks essential assets only. */
@@ -19,6 +20,8 @@ export default function PageLoader() {
     const dismiss = () => {
       if (disposed || exiting) return;
       exiting = true;
+      document.documentElement.dataset.loaderDone = "true";
+      window.dispatchEvent(new Event(LOADER_DONE_EVENT));
       if (line.current) line.current.style.transform = "scaleX(1)";
       if (reduced.matches) setPhase("complete");
       else {

@@ -5,7 +5,13 @@ import { CircledArrow, ArrowUpRight } from "@/components/ui/ReferenceIcons";
 import { weddings } from "@/lib/agency-content";
 import { CarouselControls, useChapterCarousel } from "./ChapterElements";
 import styles from "./chapters.module.css";
-export default function WeddingCollection() {
+import BlurText from "@/components/animations/BlurText";
+export default function WeddingCollection({
+  label = "CHAPTER 2. THE COLLECTION",
+}: {
+  /** The small line above the heading. */
+  label?: string;
+}) {
   const { active, select, keyboard, swipe } = useChapterCarousel(
     weddings.length,
   );
@@ -17,10 +23,10 @@ export default function WeddingCollection() {
       className={`${styles.chapter} ${styles.collection}`}
       aria-labelledby="chapter-two-title"
     >
-      <p className={styles.label}>CHAPTER 2. THE COLLECTION</p>
-      <h2 id="chapter-two-title">
+      <p className={styles.label}>{label}</p>
+      <BlurText id="chapter-two-title">
         A world of <em>possibilities.</em>
-      </h2>
+      </BlurText>
       <div
         className={styles.collectionStage}
         role="region"

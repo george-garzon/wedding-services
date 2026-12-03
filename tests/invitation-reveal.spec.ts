@@ -7,15 +7,24 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
+/** Mirrors the pinned scroll range in InvitationReveal: progress 0 is the
+ * moment the envelope pins, 1 is the end of the pin. */
 async function scrollReveal(page: Page, progress: number) {
   await page.evaluate((progress) => {
-    const stage = document.querySelector("[data-invitation-stage]")!;
-    const start =
-      stage.getBoundingClientRect().top + scrollY - innerHeight * 0.78;
-    window.scrollTo({
-      top: start + innerHeight * 0.63 * progress,
-      behavior: "instant",
-    });
+    const stage = document.querySelector<HTMLElement>(
+      "[data-invitation-stage]",
+    )!;
+    const envelope = stage.querySelector<HTMLElement>("[data-envelope]")!;
+    const anchor = stage.parentElement?.classList.contains("pin-spacer")
+      ? stage.parentElement
+      : stage;
+    const offset = Math.max(
+      0,
+      innerHeight / 2 - envelope.offsetTop - envelope.offsetHeight / 2,
+    );
+    const start = anchor.getBoundingClientRect().top + scrollY - offset;
+    const distance = innerHeight * (innerWidth < 768 ? 1.6 : 2);
+    window.scrollTo({ top: start + distance * progress, behavior: "instant" });
   }, progress);
 }
 

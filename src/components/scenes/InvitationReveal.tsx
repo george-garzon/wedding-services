@@ -7,7 +7,34 @@ import { services } from "@/lib/agency-content";
 import styles from "./invitation-reveal.module.css";
 import EnvelopeArtwork from "./EnvelopeArtwork";
 import envelopeAssets from "./envelope-assets.json";
-export default function InvitationReveal() {
+/** Resolves once the first-load screen has gone, so nothing plays behind it. */
+function afterPageLoader() {
+  return new Promise<void>((resolve) => {
+    if (!document.querySelector("[data-page-loader]")) return resolve();
+    const observer = new MutationObserver(() => {
+      if (document.querySelector("[data-page-loader]")) return;
+      observer.disconnect();
+      resolve();
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  });
+}
+
+type Props = {
+  /**
+   * "scroll": pins once the envelope is in view and scrolling opens it.
+   * "load": opens by itself as soon as the page is ready (contact page).
+   */
+  mode?: "scroll" | "load";
+  eyebrow?: string;
+  headingLevel?: "h1" | "h2";
+};
+
+export default function InvitationReveal({
+  mode = "scroll",
+  eyebrow = "06 / YOUR INVITATION",
+  headingLevel: Heading = "h2",
+}: Props) {
   const ref = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const [status, setStatus] = useState("");
@@ -22,6 +49,8 @@ export default function InvitationReveal() {
     let focusFrame = 0;
     let refreshFrame = 0;
     let layoutObserver: ResizeObserver | undefined;
+    let playTimer: ReturnType<typeof setTimeout> | undefined;
+    let disposed = false;
     const ctx = gsap.context(() => {
       const envelope = stage.querySelector<HTMLElement>("[data-envelope]")!;
       const turn = stage.querySelector("[data-envelope-turn]");
@@ -41,8 +70,36 @@ export default function InvitationReveal() {
       const centeredX = () => -(stage.clientWidth - card.offsetWidth) / 2;
       const envelopeX = () => -(stage.clientWidth - envelope.offsetWidth) / 2;
       const tuckedY = () => envelope.offsetTop + envelope.offsetHeight * 0.05;
+      // While pinned, the stage top sits this far below the viewport top.
+      // Centre the envelope, but never push the stage top above the viewport,
+      // or the finished form would open with its header cut off.
+      const pinOffset = () =>
+        Math.max(
+          0,
+          window.innerHeight / 2 -
+            envelope.offsetTop -
+            envelope.offsetHeight / 2,
+        );
+      // Where the stage top sits in the viewport while the envelope opens.
+      const stageViewTop = () =>
+        mode === "scroll"
+          ? pinOffset()
+          : Math.max(0, stage.getBoundingClientRect().top);
+      // Pull the card up out of the envelope, but keep its top on screen.
       const extractedY = () =>
-        envelope.offsetTop - card.offsetHeight * tuckedScale() - 35;
+        Math.max(
+          envelope.offsetTop - card.offsetHeight * tuckedScale() - 35,
+          envelope.offsetTop - envelope.offsetHeight * 0.95,
+          -stageViewTop() + 24,
+        );
+      const focusName = () => {
+        // Let native scrolling reach Lenis before its focus handler measures the field.
+        focusFrame = requestAnimationFrame(() => {
+          card
+            .querySelector<HTMLInputElement>('input[name="name"]')
+            ?.focus({ preventScroll: true });
+        });
+      };
       const syncAccess = (progress: number) => {
         const open = progress >= 0.995;
         stage.dataset.reveal = open ? "open" : "ready";
@@ -79,6 +136,13 @@ export default function InvitationReveal() {
         .to(shadow, { autoAlpha: 0, scaleY: 0, duration: 0.6 }, 1.15)
         .set(card, { autoAlpha: 1 }, 1.9)
         .to(card, { y: extractedY, duration: 1, ease: "power2.inOut" }, 1.9)
+        // The form is on its way out: nothing left to skip, and the button
+        // would otherwise sit over the card as it rises into place.
+        .to(
+          stage.querySelector("[data-invitation-skip]"),
+          { autoAlpha: 0, duration: 0.3 },
+          1.9,
+        )
         .set(card, { zIndex: 4 }, 2.9)
         .to(
           [envelope, pocket],
@@ -90,28 +154,58 @@ export default function InvitationReveal() {
           { x: 0, y: 0, scale: 1, duration: 1.2, ease: "power2.inOut" },
           2.9,
         );
+      if (mode === "load") {
+        // Opens on its own once the page is ready; no scrolling involved.
+        timeline.timeScale(1.15);
+        void afterPageLoader().then(() => {
+          if (disposed) return;
+          playTimer = setTimeout(() => timeline.play(), 350);
+        });
+        // Keep the finished layout correct if the window changes size.
+        layoutObserver = new ResizeObserver(() => {
+          if (timeline.progress() < 1) return;
+          cancelAnimationFrame(refreshFrame);
+          refreshFrame = requestAnimationFrame(() =>
+            timeline.progress(0).invalidate().progress(1),
+          );
+        });
+        layoutObserver.observe(stage);
+        skipRef.current = () => {
+          clearTimeout(playTimer);
+          timeline.progress(1).pause();
+          focusName();
+        };
+        return;
+      }
+      // Nothing moves while the envelope is still arriving: the scene pins
+      // once the envelope is in view, then scrolling opens it and draws the
+      // form out.
       const trigger = ScrollTrigger.create({
         animation: timeline,
         trigger: stage,
-        start: "top 78%",
-        end: "top 15%",
-        scrub: 0.5,
+        start: () => `top top+=${pinOffset()}`,
+        end: () =>
+          `+=${window.innerHeight * (window.innerWidth < 768 ? 1.6 : 2)}`,
+        pin: true,
+        anticipatePin: 1,
+        scrub: 0.6,
         invalidateOnRefresh: true,
         onRefresh: () => syncAccess(timeline.progress()),
       });
       // Earlier pinned scenes can change document height after a viewport resize.
       // Refresh this scene after that layout settles, without refreshing every pin again.
+      const pinStart = () => {
+        const spacer = stage.parentElement!;
+        return (
+          spacer.getBoundingClientRect().top + window.scrollY - pinOffset()
+        );
+      };
       layoutObserver = new ResizeObserver(() => {
         cancelAnimationFrame(refreshFrame);
         refreshFrame = requestAnimationFrame(() => {
-          const start =
-            stage.getBoundingClientRect().top +
-            window.scrollY -
-            window.innerHeight * 0.78;
-          if (Math.abs(trigger.start - start) > 1) trigger.refresh();
+          if (Math.abs(trigger.start - pinStart()) > 1) trigger.refresh();
         });
       });
-      layoutObserver.observe(stage);
       layoutObserver.observe(document.body);
       skipRef.current = () => {
         ScrollTrigger.refresh();
@@ -119,16 +213,13 @@ export default function InvitationReveal() {
         ScrollTrigger.update();
         trigger.getTween()?.progress(1);
         timeline.progress(1);
-        // Let native scrolling reach Lenis before its focus handler measures the field.
-        focusFrame = requestAnimationFrame(() => {
-          card
-            .querySelector<HTMLInputElement>('input[name="name"]')
-            ?.focus({ preventScroll: true });
-        });
+        focusName();
       };
     }, ref);
     return () => {
+      disposed = true;
       skipRef.current = null;
+      clearTimeout(playTimer);
       cancelAnimationFrame(focusFrame);
       cancelAnimationFrame(refreshFrame);
       layoutObserver?.disconnect();
@@ -136,7 +227,7 @@ export default function InvitationReveal() {
       delete stage.dataset.reveal;
       card.inert = false;
     };
-  }, [reduced]);
+  }, [reduced, mode]);
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (sending) return;
@@ -170,20 +261,25 @@ export default function InvitationReveal() {
     }
   }
   return (
-    <section ref={ref} id="inquiry" className="invitation-section section-pad">
-      <div className="invitation-heading">
-        <p className="eyebrow">06 / YOUR INVITATION</p>
-        <h2>
+    <section
+      ref={ref}
+      id="inquiry"
+      className="invitation-section section-pad"
+      data-invitation-mode={mode}
+    >
+      {/* <div className="invitation-heading">
+        <p className="eyebrow">{eyebrow}</p>
+        <Heading>
           Let’s create something
           <br />
           <em>unforgettable.</em>
-        </h2>
+        </Heading>
         <p>
           Every extraordinary celebration starts with a conversation.
           <br />
           We’d love to hear your story.
         </p>
-      </div>
+      </div> */}
       <div ref={stageRef} className={styles.stage} data-invitation-stage>
         <div className={styles.envelope} data-envelope aria-hidden="true">
           <div className={styles.turn} data-envelope-turn>
@@ -237,6 +333,7 @@ export default function InvitationReveal() {
         <button
           type="button"
           className={styles.skip}
+          data-invitation-skip
           onClick={() => skipRef.current?.()}
           aria-controls="inquiry-card"
         >

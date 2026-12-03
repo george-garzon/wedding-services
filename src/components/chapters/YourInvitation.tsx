@@ -1,6 +1,7 @@
 import { Compass } from "lucide-react";
 import { ArrowUpRight } from "@/components/ui/ReferenceIcons";
 import styles from "./chapters.module.css";
+import BlurText from "@/components/animations/BlurText";
 export default function YourInvitation() {
   return (
     <section
@@ -10,11 +11,11 @@ export default function YourInvitation() {
       aria-labelledby="chapter-five-title"
     >
       <p className={styles.label}>CHAPTER 5. YOUR INVITATION</p>
-      <h2 id="chapter-five-title">
+      <BlurText id="chapter-five-title">
         Somewhere
         <br />
         <em>unforgettable.</em>
-      </h2>
+      </BlurText>
       <div className={styles.invitationBoard}>
         <div className={styles.destinationPanel} data-cursor-tone="dark">
           <svg

@@ -5,6 +5,7 @@ import { ArrowUpRight } from "@/components/ui/ReferenceIcons";
 import { gsap } from "@/lib/gsap";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import styles from "./agency-keepsakes.module.css";
+import BlurText from "@/components/animations/BlurText";
 
 const photographs = [
   {
@@ -85,9 +86,13 @@ export default function Hero() {
     >
       <p className="eyebrow">A PARTNERSHIP AT THE HEART OF YOUR CELEBRATION</p>
       <div className={styles.headingBlock}>
-        <h2 id="agency-intro-heading" className={styles.heading}>
+        <BlurText
+          id="agency-intro-heading"
+          className={styles.heading}
+          stagger={0.14}
+        >
           ALYRA &amp; YOU
-        </h2>
+        </BlurText>
         <div className={styles.imageStack}>
           {photographs.map((photo, i) => (
             <img

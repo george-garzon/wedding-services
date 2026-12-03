@@ -8,3 +8,6 @@ out/
 .idea/
 test-results/
 /public/assets/
+
+# Local capture data from the reference site (not needed to build or run)
+/targets/

@@ -42,7 +42,7 @@ export default async function ProjectPage({
         images={[wedding.image, "details", "florals", "veil"]}
       />
       <div className="project-return">
-        <Link className="text-link" href="/#portfolio">
+        <Link className="text-link" href="/portfolio/">
           <ArrowLeft size={16} />
           Back to the collection
         </Link>

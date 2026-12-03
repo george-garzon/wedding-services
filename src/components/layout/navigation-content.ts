@@ -83,13 +83,13 @@ export const navigationGroups = [
       {
         title: "Our story. Your celebration.",
         label: "GET TO KNOW ALYRA",
-        href: "/#about",
+        href: "/our-story/",
         image: "estate",
       },
       {
         title: "Your story starts here",
         label: "LET’S MAKE SOMETHING UNFORGETTABLE",
-        href: "/#inquiry",
+        href: "/contact/",
         image: "veil",
       },
     ],
