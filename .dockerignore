@@ -1,0 +1,17 @@
+.git
+.idea
+.next
+out
+node_modules
+test-results
+tests
+targets
+docs
+*.tsbuildinfo
+.env*
+!.env.example
+Dockerfile
+docker-compose.yml
+.dockerignore
+README.md
+.DS_Store
