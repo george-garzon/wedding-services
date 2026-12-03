@@ -1,0 +1,375 @@
+.atmosphere {
+  position: relative;
+  background: var(--ivory);
+}
+.motionBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 5%;
+  border-bottom: 1px solid #342e2820;
+  font: 500 9px/1.5 var(--sans);
+  letter-spacing: 0.15em;
+}
+.motionBar button {
+  padding: 10px 0;
+  border-bottom: 1px solid currentColor;
+  letter-spacing: 0.08em;
+}
+.motionBar button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.garden {
+  position: relative;
+}
+.stage {
+  overflow: hidden;
+  background: #f8f4ec;
+}
+.track {
+  display: flex;
+  width: max-content;
+}
+.panel {
+  position: relative;
+  flex: 0 0 100vw;
+  width: 100vw;
+  min-height: 760px;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 70px 7%;
+}
+.conceptCopy,
+.promiseCopy {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  max-width: 740px;
+}
+.conceptCopy h2 {
+  font-size: clamp(64px, 6.5vw, 110px);
+  margin: 35px 0 28px;
+}
+.conceptCopy > p:not(:first-child) {
+  font-size: 16px;
+}
+.conceptCopy .smallCopy {
+  max-width: 350px;
+  margin: 0 auto;
+  font-size: 12px;
+}
+.flowerMark {
+  display: block;
+  font: 45px/1 var(--serif);
+  color: var(--olive);
+  margin: 34px 0;
+}
+.flowers {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+.flowers img,
+.flowers video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.flowers video {
+  position: absolute;
+  inset: 0;
+}
+.flowers[data-playing="true"] > img {
+  visibility: hidden;
+}
+.flowers01 {
+  width: 62vw;
+  height: 110%;
+  left: -24vw;
+  top: -10%;
+}
+.flowers02 {
+  width: 64vw;
+  height: 100%;
+  left: -28vw;
+  bottom: -32%;
+  transform: rotate(90deg);
+}
+.flowers03 {
+  width: 57vw;
+  height: 105%;
+  right: -22vw;
+  top: -15%;
+  transform: scaleX(-1);
+}
+.panelNumber {
+  position: absolute;
+  left: 5%;
+  bottom: 30px;
+  font: 500 9px/1.5 var(--sans);
+  letter-spacing: 0.2em;
+}
+.destination {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr auto;
+  gap: 25px 6%;
+  padding: 80px 9%;
+}
+.destinationHeading {
+  position: relative;
+  z-index: 1;
+  grid-column: 1;
+  grid-row: 1;
+}
+.destinationHeading h3 {
+  font-size: clamp(60px, 6.8vw, 112px);
+  line-height: 0.95;
+  margin-top: 30px;
+}
+.destinationImage {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: stretch;
+  min-height: 280px;
+  max-height: 47vh;
+  overflow: hidden;
+}
+.destinationImage img {
+  width: 100%;
+  height: 100%;
+}
+.destinationCopy {
+  grid-column: 2;
+  position: relative;
+  z-index: 1;
+  max-width: 410px;
+}
+.destinationCopy h4 {
+  font: 32px/1.1 var(--serif);
+  margin: 0 0 16px;
+}
+.destinationCopy p {
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+.promiseCopy h3 {
+  font-size: clamp(58px, 5.7vw, 96px);
+  line-height: 1.03;
+  margin: 32px 0;
+}
+.circleLink {
+  display: inline-flex;
+  border: 1px solid #73765c80;
+  border-radius: 50%;
+  width: 155px;
+  height: 155px;
+  justify-content: center;
+  align-items: center;
+  font: 500 10px/1.8 var(--sans);
+  letter-spacing: 0.1em;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.circleLink:hover {
+  background: var(--olive);
+  color: var(--ivory);
+}
+.venue {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 850px;
+  height: 110svh;
+  background: #abb6b2;
+  color: var(--ivory);
+  display: flex;
+  align-items: flex-end;
+  padding: 120px 8%;
+}
+.venueImage {
+  position: absolute;
+  z-index: -3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.venueShade {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    #d3d9d433,
+    transparent 30%,
+    #18251dcc 100%
+  );
+}
+.clouds {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  mask-image: linear-gradient(#000 65%, transparent);
+}
+.cloudLayer {
+  position: absolute;
+  top: -12%;
+  width: 100%;
+}
+.cloudTrack {
+  display: flex;
+  width: max-content;
+  animation: clouds-drift 100s linear infinite;
+  animation-play-state: paused;
+}
+.venue[data-clouds-running="true"] .cloudTrack {
+  animation-play-state: running;
+}
+.cloudGroup {
+  display: flex;
+  flex: 0 0 auto;
+}
+.cloudGroup img {
+  flex: 0 0 auto;
+  width: 100vw;
+  max-width: none;
+  height: 550px;
+  object-fit: fill;
+}
+.cloud47 {
+  top: 0;
+  opacity: 0.8;
+}
+.cloud47 .cloudTrack {
+  animation-duration: 145s;
+  animation-direction: reverse;
+}
+.cloud02 {
+  top: 15%;
+  opacity: 0.65;
+}
+.cloud02 .cloudTrack {
+  animation-duration: 190s;
+}
+.venueCopy {
+  max-width: 850px;
+}
+.venueCopy h2 {
+  margin: 28px 0;
+  font-size: clamp(65px, 7.5vw, 120px);
+}
+.venueCopy > p:not(:first-child) {
+  margin-bottom: 25px;
+}
+.venueFootnote {
+  position: absolute;
+  bottom: 35px;
+  right: 5%;
+  text-align: right;
+  font: 500 9px/1.8 var(--sans);
+  letter-spacing: 0.15em;
+}
+@keyframes clouds-drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.atmosphere[data-motion-paused="true"] .track {
+  display: block;
+  width: 100%;
+}
+.atmosphere[data-motion-paused="true"] .panel {
+  height: auto;
+  min-height: 800px;
+}
+@media (max-width: 899px) {
+  .track {
+    display: block;
+    width: 100%;
+  }
+  .panel {
+    height: auto;
+    min-height: 780px;
+    padding: 90px 7%;
+  }
+  .conceptCopy h2 {
+    font-size: clamp(58px, 11vw, 90px);
+  }
+  .flowers01 {
+    width: 100vw;
+    left: -65vw;
+    height: 80%;
+    top: -8%;
+    opacity: 0.8;
+  }
+  .flowers02 {
+    width: 110vw;
+    left: -65vw;
+    height: 65%;
+    bottom: -15%;
+  }
+  .flowers03 {
+    width: 100vw;
+    right: -65vw;
+    height: 80%;
+    top: -5%;
+  }
+  .destination {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 30px;
+  }
+  .destinationHeading,
+  .destinationImage,
+  .destinationCopy {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .destinationHeading h3 {
+    font-size: clamp(60px, 11vw, 90px);
+  }
+  .destinationImage {
+    height: 350px;
+  }
+  .destinationCopy {
+    justify-self: end;
+    max-width: 85%;
+  }
+  .promiseCopy h3 {
+    font-size: clamp(44px, 8vw, 72px);
+  }
+  .venue {
+    min-height: 780px;
+    height: 100svh;
+    padding: 90px 7% 130px;
+  }
+  .cloudGroup img {
+    width: 180vw;
+    height: 420px;
+  }
+  .venueCopy h2 {
+    font-size: clamp(60px, 11vw, 90px);
+  }
+  .venueFootnote {
+    left: 7%;
+    right: auto;
+    text-align: left;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloudTrack {
+    animation: none;
+  }
+  .circleLink {
+    transition: none;
+  }
+}

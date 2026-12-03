@@ -1,0 +1,350 @@
+.hero {
+  background: var(--ivory);
+  color: var(--espresso);
+  min-height: 850px;
+  min-height: max(850px, 100svh);
+  padding: 65px 7% 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+.hero > p {
+  text-align: center;
+  color: var(--olive);
+}
+.headingBlock {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  margin: 50px 0;
+}
+.heading {
+  font-size: clamp(90px, 13.8vw, 240px);
+  line-height: 1;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+  text-align: center;
+}
+.imageStack {
+  position: absolute;
+  width: 170px;
+  height: 220px;
+  pointer-events: none;
+}
+.imageStack img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.heroBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 35px;
+}
+.disciplines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.disciplines span:first-child {
+  font: 32px/1 var(--serif);
+}
+.disciplines span:last-child {
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+.introCopy p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+.introCopy a {
+  margin-top: 15px;
+}
+.roundLink {
+  border: 1px solid var(--espresso);
+  border-radius: 50%;
+  width: 135px;
+  height: 135px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: 9px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.roundLink:hover {
+  background: var(--espresso);
+  color: var(--ivory);
+}
+.journey {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #e9e3d8;
+}
+.journeyLabel {
+  position: absolute;
+  top: 115px;
+  left: 6%;
+  right: 6%;
+  display: flex;
+  justify-content: space-between;
+  z-index: 2;
+  pointer-events: none;
+}
+.journeyLabel > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.rail {
+  display: flex;
+  width: max-content;
+}
+.slide {
+  width: 100vw;
+  height: 100svh;
+  min-height: 780px;
+  padding: 170px 7vw 65px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: none;
+}
+.slideInner {
+  display: flex;
+  align-items: center;
+  gap: 56px;
+  width: min(100%, 1120px);
+}
+.dayImage {
+  width: 38%;
+  height: 520px;
+  object-fit: cover;
+}
+.slideCopy {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.slideCopy > p:first-child {
+  margin-bottom: 50px;
+}
+.slideCopy h2 {
+  position: relative;
+  font-size: clamp(55px, 5.7vw, 90px);
+  text-transform: uppercase;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  margin-left: -24%;
+  margin-bottom: 28px;
+}
+.slideCopy h2 em {
+  text-transform: none;
+}
+.description {
+  font-size: 11px;
+  max-width: 330px;
+  margin-bottom: 25px;
+}
+.slideCopy .roundLink {
+  width: 115px;
+  height: 115px;
+  font-size: 8px;
+}
+.finale {
+  flex-direction: column;
+  gap: 40px;
+  text-align: center;
+}
+.finale > p {
+  font-size: 13px;
+}
+.finale h2 {
+  font-size: clamp(100px, 15vw, 240px);
+  letter-spacing: -0.05em;
+}
+@media (max-width: 900px) {
+  .hero {
+    min-height: 780px;
+  }
+  .heading {
+    font-size: 13.8vw;
+  }
+  .headingBlock {
+    min-height: 350px;
+  }
+  .slideInner {
+    gap: 32px;
+  }
+  .dayImage {
+    height: 440px;
+  }
+  .slideCopy h2 {
+    font-size: 6.7vw;
+  }
+  .slideCopy > p:first-child {
+    font-size: 7px;
+  }
+  .journeyLabel {
+    top: 115px;
+  }
+  .description {
+    font-size: 10px;
+  }
+}
+@media (max-width: 600px) {
+  .hero {
+    padding: 45px 7%;
+    min-height: 740px;
+  }
+  .hero > p {
+    font-size: 7px;
+  }
+  .headingBlock {
+    min-height: 280px;
+    margin: 30px 0;
+  }
+  .heading {
+    font-size: 13.3vw;
+  }
+  .imageStack {
+    width: 95px;
+    height: 125px;
+  }
+  .heroBottom {
+    flex-wrap: wrap;
+    gap: 24px 15px;
+  }
+  .disciplines {
+    width: 100%;
+  }
+  .disciplines span:first-child {
+    font-size: 28px;
+  }
+  .introCopy {
+    max-width: 60%;
+  }
+  .introCopy p {
+    font-size: 10px;
+  }
+  .introCopy a {
+    font-size: 9px;
+    gap: 12px;
+  }
+  .roundLink {
+    width: 98px;
+    height: 98px;
+    font-size: 7px;
+    gap: 5px;
+  }
+  .slide {
+    min-height: 780px;
+    padding: 150px 8vw 45px;
+    align-items: center;
+  }
+  .slideInner {
+    flex-direction: column;
+    gap: 25px;
+    align-items: flex-start;
+  }
+  .dayImage {
+    width: 65%;
+    height: 300px;
+  }
+  .slideCopy {
+    width: 100%;
+  }
+  .slideCopy > p:first-child {
+    margin-bottom: 20px;
+    font-size: 7px;
+  }
+  .slideCopy h2 {
+    font-size: 9.5vw;
+    white-space: normal;
+    margin-left: 0;
+    margin-bottom: 17px;
+  }
+  .description {
+    max-width: 240px;
+    font-size: 10px;
+    margin-bottom: 0;
+    min-height: 55px;
+    padding-right: 20px;
+  }
+  .slideCopy .roundLink {
+    position: absolute;
+    bottom: 0;
+    right: -6px;
+    width: 78px;
+    height: 78px;
+    font-size: 6px;
+    max-width: 25%;
+  }
+  .slideCopy .description {
+    max-width: 75%;
+  }
+  .journeyLabel {
+    top: 105px;
+  }
+  .journeyLabel span {
+    font-size: 6px;
+  }
+  .journeyLabel > span:last-child {
+    display: none;
+  }
+  .finale {
+    gap: 30px;
+  }
+  .finale h2 {
+    font-size: 18vw;
+  }
+  .finale > p {
+    font-size: 11px;
+  }
+  .finale > span {
+    font-size: 7px;
+    max-width: 250px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail {
+    display: block;
+    width: 100%;
+  }
+  .journeyLabel {
+    position: static;
+    padding: 40px 7% 0;
+  }
+  .journeyLabel > span:last-child {
+    display: none;
+  }
+  .slide {
+    height: auto;
+    min-height: 750px;
+    padding-top: 70px;
+  }
+  .roundLink {
+    transition: none;
+  }
+  .imageStack img {
+    transform: none !important;
+  }
+  .finale {
+    min-height: 500px;
+  }
+}

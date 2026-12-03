@@ -1,0 +1,74 @@
+.cursor {
+  --cursor-color: #f8f4ec;
+  --cursor-active: rgb(255 255 255 / 30%);
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  z-index: 10000;
+  pointer-events: none !important;
+  user-select: none;
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+  will-change: transform;
+}
+.cursor[data-tone="dark"] {
+  --cursor-color: #342e28;
+  --cursor-active: rgb(52 46 40 / 30%);
+}
+.cursor span {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cursor-color);
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.5s ease-in-out,
+    height 0.5s ease-in-out,
+    background-color 0.5s ease-in-out;
+  pointer-events: none;
+}
+.cursor[data-visible="true"] {
+  opacity: 1;
+}
+.cursor[data-active="true"] span {
+  width: 32px;
+  height: 32px;
+  background: var(--cursor-active);
+}
+.cursor span svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 74px;
+  height: 74px;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  color: var(--cursor-color);
+  transition:
+    opacity 0.4s ease-in-out,
+    transform 0.5s ease-in-out;
+}
+.cursor[data-direction="left"] span,
+.cursor[data-direction="right"] span {
+  width: 74px;
+  height: 74px;
+  background: transparent;
+}
+.cursor[data-direction="left"] span svg,
+.cursor[data-direction="right"] span svg {
+  opacity: 1;
+}
+.cursor[data-direction="left"] span svg {
+  transform: translate(-50%, -50%) rotate(-180deg);
+}
+@media (hover: none),
+  (pointer: coarse),
+  (prefers-reduced-motion: reduce),
+  (forced-colors: active) {
+  .cursor {
+    display: none !important;
+  }
+}
